@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f8f2">
+<title>Моя Йога здесь · Расписание занятий в Томске</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./config.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div class="page-background" aria-hidden="true">
+  <img class="current" src="./assets/hall-1.webp" alt="" style="object-position:center 51%">
+  <img src="./assets/hall-2.webp" alt="" style="object-position:center 63%">
+  <img src="./assets/hall-3.webp" alt="" style="object-position:center 72%">
+</div>
+<header class="masthead">
+  <div class="wrap">
+    <a href="#" aria-label="Моя Йога здесь — главная"><img class="logo" src="./assets/logo.webp" width="500" height="130" alt="Моя Йога здесь"></a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="https://taplink.cc/youryoga_tomsk/p/55aafb/">Цены</a>
+      <a id="directions-link" href="https://taplink.cc/youryoga_tomsk/p/556c5e/">Направления занятий</a>
+      <a href="https://taplink.cc/youryoga_tomsk/p/ed9620/">Инструкторы</a>
+      <a href="https://taplink.cc/youryoga_tomsk/p/ed98f3/">Дополнительные услуги</a>
+      <a href="https://taplink.cc/youryoga_tomsk/p/7fddb6/">Инструкторские курсы</a>
+      <a class="contacts-link" href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+    <div class="schedule-intro">
+      <div class="intro-copy">
+        <p class="studio">«Моя Йога здесь» · Томск</p>
+        <h1 id="schedule-title">Расписание занятий</h1>
+        <p class="local-time">Время томское</p>
+      </div>
+    </div>
+    <div class="schedule-controls" role="group" aria-label="Фильтры расписания">
+      <div class="filter-grid">
+        <div class="filter"><label for="day">День</label><div class="select-wrap"><select id="day"><option value="">Вся неделя</option></select></div></div>
+        <div class="filter"><label for="direction">Направление</label><div class="select-wrap"><select id="direction"><option value="">Все направления</option></select></div></div>
+        <div class="filter"><label for="coach">Тренер</label><div class="select-wrap"><select id="coach"><option value="">Все тренеры</option></select></div></div>
+        <div class="filter"><label for="hall">Зал</label><div class="select-wrap"><select id="hall"><option value="">Все залы</option></select></div></div>
+        <div class="filter"><label for="load">Нагрузка</label><div class="select-wrap"><select id="load">
+          <option value="">Любая</option><option value="light">Лёгкая</option><option value="medium">Средняя</option><option value="high">Тяжёлая</option>
+        </select></div></div>
+      </div>
+      <fieldset class="time-filter">
+        <legend>Время начала</legend>
+        <label for="time-from">С <input type="time" id="time-from"></label>
+        <label for="time-to">До <input type="time" id="time-to" aria-describedby="time-error"></label>
+        <p class="time-error" id="time-error" aria-live="polite" hidden>Время «До» должно быть не раньше времени «С».</p>
+      </fieldset>
+      <p class="note filter-note" id="demo-note" hidden>Демо-расписание. Имена тренеров заменены, нагрузка указана ориентировочно.</p>
+    </div>
+    <p class="day-summary" id="day-summary" aria-live="polite"></p>
+    <div id="lessons"></div>
+    <noscript><p class="empty">Включите JavaScript, чтобы открыть расписание.</p></noscript>
+    <div class="schedule-bottom">
+      <p class="note">Занятия с отметкой «Отдельная оплата» вне абонемента и первого бесплатного посещения. Возможны замены тренеров. <a href="https://youryoga.tom.ru/">Актуальное расписание</a></p>
+    </div>
+  </section>
+</main>
+<footer id="contacts">
+  <div class="wrap footer-content">
+    <div>
+      <h2>Контакты</h2>
+      <address>Томск, ул. Учебная, 22а стр. 1</address>
+    </div>
+    <div class="contact-links">
+      <a class="button" href="tel:+73822226003">8 (3822) 22-60-03</a>
+      <a class="button" href="https://vk.me/youryoga_tomsk">ВКонтакте</a>
+      <a class="button" href="https://t.me/youryoga_tsk">Telegram</a>
+      <a class="button" href="https://youryoga.tom.ru/index.php?catid=5">Схема проезда</a>
+    </div>
+  </div>
+</footer>
+<dialog class="lesson-dialog" id="lesson-dialog" aria-labelledby="lesson-title" aria-describedby="lesson-description">
+  <header>
+    <h2 id="lesson-title"></h2>
+    <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
+  </header>
+  <p id="lesson-description"></p>
+  <p class="note" id="lesson-when"></p>
+  <p class="note" id="lesson-where"></p>
+  <p class="note" id="lesson-conditions"></p>
+  <a class="button" id="lesson-more">Все направления студии ↗</a>
+</dialog>
+</body>
+</html>
