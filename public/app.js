@@ -132,9 +132,17 @@
     const loading = node("p","Загружаем расписание…","empty");
     loading.setAttribute("role","status");
     lessons.replaceChildren(loading);
+    const request = new AbortController();
+    const timeout = setTimeout(() => request.abort(),10000);
     try {
-      const response = await fetch(scheduleUrl,{headers:{Accept:"application/json"},cache:"no-cache"});
+      const response = await fetch(scheduleUrl,{
+        headers:{Accept:"application/json"},
+        cache:"no-cache",
+        signal:request.signal
+      });
       if (!response.ok) throw new Error(`Schedule HTTP ${response.status}`);
+      const contentType = response.headers.get("content-type")?.split(";",1)[0].trim().toLowerCase();
+      if (contentType !== "application/json") throw new Error("Schedule response must be JSON");
       const entries = parseSchedule(await response.json());
       entries.sort((a,b) => a.start.localeCompare(b.start));
       for (const lesson of entries) schedule[lesson.weekday-1].push(lesson);
@@ -155,6 +163,7 @@
       message.setAttribute("role","alert");
       lessons.replaceChildren(message);
     } finally {
+      clearTimeout(timeout);
       lessons.removeAttribute("aria-busy");
     }
   }

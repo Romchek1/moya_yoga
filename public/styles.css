@@ -5,6 +5,9 @@
   .page-background{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:#d3d9cc}
   .page-background img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.15s ease}
   .page-background img.current{opacity:1}
+  .page-background .hall-1{object-position:center 51%}
+  .page-background .hall-2{object-position:center 63%}
+  .page-background .hall-3{object-position:center 72%}
   .page-background::after{content:"";position:absolute;inset:0;background:rgba(222,230,217,.24)}
   button,select,input{font:inherit}
   a{color:inherit;text-decoration:none}
